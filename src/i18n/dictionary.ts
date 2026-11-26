@@ -19,23 +19,20 @@ export interface Dictionary {
     readonly languageLabel: string;
   };
   readonly hero: {
-    readonly availability: string;
+    readonly greeting: string;
     readonly name: string;
-    readonly roleTop: string;
-    readonly roleBottom: string;
+    readonly role: string;
     readonly summary: string;
     readonly hireMe: string;
     readonly downloadCv: string;
-    readonly requestCv: string;
     readonly portraitAlt: string;
     readonly portraitAria: string;
-    readonly pillars: readonly {
+    readonly stats: readonly {
       readonly value: string;
       readonly label: string;
     }[];
   };
   readonly services: {
-    readonly eyebrow: string;
     readonly title: string;
     readonly subtitle: string;
     readonly items: readonly {
@@ -45,7 +42,6 @@ export interface Dictionary {
     }[];
   };
   readonly about: {
-    readonly eyebrow: string;
     readonly title: string;
     readonly lead: string;
     readonly body: string;
@@ -58,7 +54,6 @@ export interface Dictionary {
     readonly focusValue: string;
   };
   readonly portfolio: {
-    readonly eyebrow: string;
     readonly title: string;
     readonly subtitle: string;
     readonly filterAll: string;
@@ -73,7 +68,6 @@ export interface Dictionary {
     readonly emptyCta: string;
   };
   readonly contact: {
-    readonly eyebrow: string;
     readonly title: string;
     readonly subtitle: string;
     readonly directTitle: string;
@@ -109,9 +103,7 @@ export interface Dictionary {
     };
   };
   readonly footer: {
-    readonly tagline: string;
     readonly rights: string;
-    readonly backToTop: string;
   };
 }
 
@@ -126,10 +118,10 @@ export const DICTIONARY: Readonly<Record<Locale, Dictionary>> = {
     nav: {
       items: {
         home: 'Home',
-        services: 'Skills',
-        about: 'About',
-        portfolio: 'Work',
-        contactme: 'Contact',
+        services: 'Services',
+        about: 'About me',
+        portfolio: 'Portfolio',
+        contactme: 'Contact me',
       },
       hireMe: 'Hire Me',
       openMenu: 'Open navigation menu',
@@ -137,90 +129,84 @@ export const DICTIONARY: Readonly<Record<Locale, Dictionary>> = {
       languageLabel: 'Switch language',
     },
     hero: {
-      availability: 'Available for projects',
+      greeting: 'Hi, I am',
       name: 'Mateev Ular',
-      roleTop: 'Frontend',
-      roleBottom: 'Developer.',
+      role: 'FRONTEND DEVELOPER',
       summary:
-        'I build fast web interfaces, SPAs, and Telegram Mini Apps with React and TypeScript. Clean architecture, sharp layouts, and responsive UX without bloat.',
+        'I build fast web interfaces, SPAs, and Telegram Mini Apps with React and TypeScript.',
       hireMe: 'Hire Me',
       downloadCv: 'Download CV',
-      requestCv: 'Request CV',
-      portraitAlt: 'Portrait of Mateev Ular, Frontend Developer',
+      portraitAlt: 'Portrait of Mateev Ular',
       portraitAria: 'Message Mateev Ular on Telegram (@Merts228)',
-      pillars: [
-        { value: 'React · TS', label: 'Typed frontend systems' },
-        { value: '360px – 4K', label: 'Tested responsive grid' },
-        { value: 'Mini Apps', label: 'Telegram web products' },
+      stats: [
+        { value: '5+', label: 'Shipped Projects' },
+        { value: 'React / TS', label: 'Core Stack' },
+        { value: 'EN / RU', label: 'Communication' },
       ],
     },
     services: {
-      eyebrow: 'Skills',
-      title: 'What I build',
+      title: 'My Skills',
       subtitle:
-        'Frontend engineering focused on maintainable code, clear state, and interfaces that stay fast on real devices.',
+        'Frontend engineering focused on maintainable code, clear state, and responsive interfaces.',
       items: [
         {
           id: 'frontend',
-          title: 'React Architecture',
+          title: 'Frontend Development',
           description:
-            'Clean component boundaries and predictable state that hold up as features grow.',
-        },
-        {
-          id: 'ts',
-          title: 'Strict TypeScript',
-          description:
-            'Typed API contracts, forms, and domain models that catch bugs before runtime.',
-        },
-        {
-          id: 'ui',
-          title: 'Responsive UI & CSS',
-          description:
-            '4px/8px spatial grids from 360px phones to 4K monitors with WCAG AA contrast and keyboard nav.',
+            'Structured React & TypeScript interfaces with clean component boundaries and predictable state.',
         },
         {
           id: 'react',
-          title: 'Telegram Mini Apps',
+          title: 'React & Mini Apps',
           description:
-            'In-app Telegram web interfaces wired to bots, user dashboards, and payment flows.',
+            'Interactive SPAs and Telegram Mini Apps connected to bots, user dashboards, and payment flows.',
+        },
+        {
+          id: 'ui',
+          title: 'UI Development',
+          description:
+            'Responsive HTML, CSS, and Tailwind layouts checked from 360px mobile screens to wide desktops.',
         },
         {
           id: 'js',
           title: 'API & Client Logic',
           description:
-            'REST integrations, client validation, async flows, and proper loading, empty, and error states.',
+            'REST API integration, form validation, async flows, and clear loading, empty, and error states.',
+        },
+        {
+          id: 'ts',
+          title: 'TypeScript',
+          description:
+            'Strict static typing for API contracts, forms, and state so bugs get caught before production.',
         },
         {
           id: 'perf',
-          title: 'Performance & Motion',
+          title: 'Performance',
           description:
-            'Lean bundles, zero unnecessary re-renders, and 60fps transitions respecting reduced motion.',
+            'Lean bundles, clean rendering, accessible contrast, and smooth interactions across devices.',
         },
       ],
     },
     about: {
-      eyebrow: 'About',
-      title: 'Interfaces built to hold up in production',
+      title: 'About Me',
       lead: "I'm Mateev Ular, a frontend developer from Kyrgyzstan working with React, TypeScript, and Telegram Mini Apps.",
-      body: 'I prefer direct code over premature abstractions: clear component structure, honest edge states (loading, empty, error), and layouts checked on real mobile screens and wide displays.',
-      principlesTitle: 'Working principles',
+      body: 'I prefer straightforward code over unnecessary abstractions: readable components, handled edge states, and layouts tested on real phones and laptops.',
+      principlesTitle: 'How I work',
       principles: [
-        '4px/8px spacing grid and clear typographic hierarchy',
-        'Strict TypeScript with minimal runtime dependencies',
-        'Responsive layouts tested from 360px to ultrawide displays',
-        'Direct communication in Telegram without layers of delay',
+        'Clean spacing and typography without visual clutter',
+        'Strict TypeScript and minimal dependencies',
+        'Responsive layouts tested from 360px to desktop',
+        'Direct communication in Telegram or email',
       ],
-      stackTitle: 'Stack',
+      stackTitle: 'Core Stack',
       locationLabel: 'Location',
       locationValue: 'Kyrgyzstan (UTC+6) · Remote',
-      focusLabel: 'Primary Focus',
+      focusLabel: 'Focus',
       focusValue: 'React, TypeScript, Tailwind CSS, Telegram Mini Apps',
     },
     portfolio: {
-      eyebrow: 'Selected Work',
-      title: 'Projects',
-      subtitle:
-        'Commercial products, educational platforms, and community tools. Filter by stack or domain.',
+      title: 'Portfolio',
+      subtitle: 'Selected commercial products, learning platforms, and web services.',
       filterAll: 'All',
       filterPublished: 'Published',
       badgeComingSoon: 'Soon',
@@ -230,14 +216,13 @@ export const DICTIONARY: Readonly<Record<Locale, Dictionary>> = {
       emptyTitle: 'No projects match this filter',
       emptyDescription: 'Pick another tag or reset the filter to view all projects.',
       emptyReset: 'Show all projects',
-      emptyCta: 'Discuss a project',
+      emptyCta: 'Contact me',
     },
     contact: {
-      eyebrow: 'Contact',
-      title: 'Start a conversation',
+      title: 'Contact Me',
       subtitle:
-        'Need a frontend developer for a product, landing page, or Telegram Mini App? Fill in the form to open a pre-filled Telegram chat, or reach out directly.',
-      directTitle: 'Direct links',
+        'Have a project or question? Fill in the form to open a pre-filled Telegram chat, or reach out directly.',
+      directTitle: 'Direct contacts',
       copyEmail: 'Copy email',
       copiedEmail: 'Copied!',
       copyFailed: 'Copy failed',
@@ -245,13 +230,13 @@ export const DICTIONARY: Readonly<Record<Locale, Dictionary>> = {
       emailLabel: 'Email',
       phoneLabel: 'Phone',
       githubLabel: 'GitHub',
-      formTitle: 'Quick brief',
+      formTitle: 'Send a message',
       nameLabel: 'Your name',
       namePlaceholder: 'Alex Morgan',
       emailInputLabel: 'Your email',
       emailPlaceholder: 'alex@example.com',
-      messageLabel: 'Project details',
-      messagePlaceholder: 'Briefly describe the task, stack, or timeline...',
+      messageLabel: 'Message',
+      messagePlaceholder: 'Briefly describe your task, stack, or timeline...',
       cvPrefillMessage: 'Hi Ular! Could you share your latest CV?',
       submit: 'Send via Telegram',
       openTelegramAgain: 'Open Telegram (@Merts228)',
@@ -259,7 +244,7 @@ export const DICTIONARY: Readonly<Record<Locale, Dictionary>> = {
       copiedRequestText: 'Request copied!',
       successTelegramTitle: 'Telegram chat opened (@Merts228)',
       successTelegramBody:
-        'A pre-filled chat opened in a new tab. If the popup was blocked, open Telegram below or copy the message text.',
+        'A pre-filled chat opened in a new tab. If the popup was blocked, use the button below or copy the message text.',
       sendAnother: 'Send another',
       errors: {
         nameRequired: 'Enter your name.',
@@ -271,9 +256,7 @@ export const DICTIONARY: Readonly<Record<Locale, Dictionary>> = {
       },
     },
     footer: {
-      tagline: 'Frontend Developer · React & TypeScript',
-      rights: '© 2026 Mateev Ular',
-      backToTop: 'Top',
+      rights: '© 2026 Mateev Ular. All rights reserved.',
     },
   },
   ru: {
@@ -288,7 +271,7 @@ export const DICTIONARY: Readonly<Record<Locale, Dictionary>> = {
         home: 'Главная',
         services: 'Навыки',
         about: 'Обо мне',
-        portfolio: 'Проекты',
+        portfolio: 'Портфолио',
         contactme: 'Контакты',
       },
       hireMe: 'Связаться',
@@ -297,90 +280,84 @@ export const DICTIONARY: Readonly<Record<Locale, Dictionary>> = {
       languageLabel: 'Переключить язык',
     },
     hero: {
-      availability: 'Открыт к проектам',
+      greeting: 'Привет, я',
       name: 'Матеев Улар',
-      roleTop: 'Frontend-',
-      roleBottom: 'разработчик.',
+      role: 'FRONTEND DEVELOPER',
       summary:
-        'Делаю быстрые веб-интерфейсы, SPA и Telegram Mini Apps на React и TypeScript. Чистая архитектура, точная вёрстка и живой UX без лишнего веса.',
+        'Делаю быстрые веб-интерфейсы, SPA и Telegram Mini Apps на React и TypeScript.',
       hireMe: 'Связаться',
       downloadCv: 'Скачать CV',
-      requestCv: 'Запросить CV',
-      portraitAlt: 'Портрет Матеева Улара, Frontend-разработчика',
+      portraitAlt: 'Портрет Матеева Улара',
       portraitAria: 'Написать Матееву Улару в Telegram (@Merts228)',
-      pillars: [
-        { value: 'React · TS', label: 'Типизированный фронтенд' },
-        { value: '360px – 4K', label: 'Честный адаптив' },
-        { value: 'Mini Apps', label: 'Веб-сервисы в Telegram' },
+      stats: [
+        { value: '5+', label: 'Проектов' },
+        { value: 'React / TS', label: 'Основной стек' },
+        { value: 'EN / RU', label: 'Языки' },
       ],
     },
     services: {
-      eyebrow: 'Навыки',
-      title: 'Что я делаю',
+      title: 'Мои навыки',
       subtitle:
-        'Инженерный подход к фронтенду: понятный код, предсказуемое состояние и интерфейсы, которые не тормозят на реальных устройствах.',
+        'Фронтенд-разработка с акцентом на понятный код, предсказуемое состояние и чистый адаптив.',
       items: [
         {
           id: 'frontend',
-          title: 'Архитектура на React',
+          title: 'Frontend-разработка',
           description:
-            'Проектирую структуру компонентов и состояние так, чтобы продукт рос без переписывания.',
-        },
-        {
-          id: 'ts',
-          title: 'Строгий TypeScript',
-          description:
-            'Типизирую API, формы и данные на этапе сборки — меньше багов в проде и ясные контракты.',
-        },
-        {
-          id: 'ui',
-          title: 'Адаптивный UI и CSS',
-          description:
-            'Вёрстка по сетке 4px/8px от 360px до 4K с читаемым контрастом WCAG AA и поддержкой клавиатуры.',
+            'Структурированные интерфейсы на React и TypeScript с чистой архитектурой компонентов.',
         },
         {
           id: 'react',
-          title: 'Telegram Mini Apps',
+          title: 'React и Mini Apps',
           description:
-            'Встроенные веб-приложения в Telegram с личными кабинетами, биллингом и связкой с ботами.',
+            'Интерактивные SPA и Telegram Mini Apps со связкой с ботами, личными кабинетами и оплатами.',
+        },
+        {
+          id: 'ui',
+          title: 'Адаптивный UI',
+          description:
+            'Вёрстка на HTML, CSS и Tailwind, проверенная от экранов 360px до широких мониторов.',
         },
         {
           id: 'js',
-          title: 'API и клиентская логика',
+          title: 'API и логика',
           description:
             'Интеграция REST API, валидация форм, обработка состояний загрузки, пустых списков и ошибок.',
         },
         {
-          id: 'perf',
-          title: 'Скорость и моушен',
+          id: 'ts',
+          title: 'TypeScript',
           description:
-            'Лёгкий бандл, отсутствие лишних рендеров и плавные 60fps-анимации с поддержкой reduced-motion.',
+            'Строгая типизация контрактов API, форм и состояния — меньше багов на этапе сборки.',
+        },
+        {
+          id: 'perf',
+          title: 'Производительность',
+          description:
+            'Лёгкая сборка, быстрый рендер, читаемый контраст и плавная работа на реальных устройствах.',
         },
       ],
     },
     about: {
-      eyebrow: 'Обо мне',
-      title: 'Пишу интерфейсы, которыми удобно пользоваться',
+      title: 'Обо мне',
       lead: 'Я Матеев Улар, frontend-разработчик из Кыргызстана. Работаю с React, TypeScript и Telegram Mini Apps.',
-      body: 'В работе ценю конкретику: чистый код без лишних обёрток, проработанные крайние состояния (загрузка, пусто, ошибка) и адаптив, проверенный на реальных телефонах и широких мониторах.',
-      principlesTitle: 'Принципы работы',
+      body: 'Предпочитаю простой и понятный код без лишних обёрток: читаемые компоненты, проработанные крайние состояния и вёрстку, которая не разваливается на телефонах и ноутбуках.',
+      principlesTitle: 'Как я работаю',
       principles: [
-        'Сетка 4px/8px и чёткая иерархия типографики',
+        'Чистая вёрстка и иерархия без визуального шума',
         'Строгий TypeScript и минимум лишних зависимостей',
-        'Адаптив, проверенный от 360px до широких 4K-экранов',
-        'Прямая связь в Telegram без долгих согласований',
+        'Адаптив от 360px до десктопа',
+        'Прямая и быстрая связь в Telegram или по почте',
       ],
-      stackTitle: 'Стек',
+      stackTitle: 'Основной стек',
       locationLabel: 'Локация',
       locationValue: 'Кыргызстан (UTC+6) · Удалённо',
-      focusLabel: 'Основной фокус',
+      focusLabel: 'Фокус',
       focusValue: 'React, TypeScript, Tailwind CSS, Telegram Mini Apps',
     },
     portfolio: {
-      eyebrow: 'Избранное',
-      title: 'Проекты',
-      subtitle:
-        'Коммерческие продукты, образовательные сервисы и веб-платформы. Фильтруйте по стеку и направлениям.',
+      title: 'Портфолио',
+      subtitle: 'Реальные коммерческие продукты, образовательные платформы и веб-сервисы.',
       filterAll: 'Все',
       filterPublished: 'Опубликованные',
       badgeComingSoon: 'Скоро',
@@ -390,13 +367,12 @@ export const DICTIONARY: Readonly<Record<Locale, Dictionary>> = {
       emptyTitle: 'По этому фильтру проектов нет',
       emptyDescription: 'Выберите другой тег или сбросьте фильтр, чтобы увидеть все проекты.',
       emptyReset: 'Показать все проекты',
-      emptyCta: 'Обсудить задачу',
+      emptyCta: 'Связаться',
     },
     contact: {
-      eyebrow: 'Контакты',
-      title: 'Обсудить задачу',
+      title: 'Связаться со мной',
       subtitle:
-        'Нужен фронтенд под продукт, лендинг или Telegram Mini App? Заполните форму — откроется чат в Telegram с готовым текстом, или напишите напрямую.',
+        'Есть задача или вопрос? Заполните форму — откроется чат в Telegram с готовым текстом, или напишите напрямую.',
       directTitle: 'Прямые контакты',
       copyEmail: 'Копировать email',
       copiedEmail: 'Скопировано!',
@@ -405,13 +381,13 @@ export const DICTIONARY: Readonly<Record<Locale, Dictionary>> = {
       emailLabel: 'Почта',
       phoneLabel: 'Телефон',
       githubLabel: 'GitHub',
-      formTitle: 'Коротко о задаче',
+      formTitle: 'Написать сообщение',
       nameLabel: 'Ваше имя',
       namePlaceholder: 'Алексей Смирнов',
       emailInputLabel: 'Ваш email',
       emailPlaceholder: 'alex@example.com',
       messageLabel: 'Сообщение',
-      messagePlaceholder: 'Опишите задачу, стек или сроки...',
+      messagePlaceholder: 'Коротко опишите задачу, стек или сроки...',
       cvPrefillMessage: 'Привет, Улар! Пришли, пожалуйста, актуальное CV.',
       submit: 'Отправить в Telegram',
       openTelegramAgain: 'Открыть Telegram (@Merts228)',
@@ -431,9 +407,7 @@ export const DICTIONARY: Readonly<Record<Locale, Dictionary>> = {
       },
     },
     footer: {
-      tagline: 'Frontend-разработчик · React и TypeScript',
-      rights: '© 2026 Матеев Улар',
-      backToTop: 'Наверх',
+      rights: '© 2026 Матеев Улар. Все права защищены.',
     },
   },
 };

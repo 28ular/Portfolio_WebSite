@@ -21,11 +21,8 @@ export const PROJECT_TAGS = [
 
 export type ProjectTag = (typeof PROJECT_TAGS)[number];
 
-export type CoverPattern = 'mesh' | 'grid' | 'topo' | 'blocks' | 'orbit';
-
 interface ProjectBase {
   readonly id: string;
-  readonly caseNumber: string;
   readonly title: LocalizedText;
   readonly summary: LocalizedText;
   readonly tags: readonly ProjectTag[];
@@ -34,7 +31,6 @@ interface ProjectBase {
 
 export interface PublishedProject extends ProjectBase {
   readonly status: 'published';
-  readonly coverPattern: CoverPattern;
   readonly previewUrl?: string;
   readonly githubUrl?: string;
   readonly demoUrl?: string;
@@ -53,9 +49,7 @@ export type ProjectItem = PublishedProject | DraftProjectSlot;
 export const PROJECTS: readonly ProjectItem[] = [
   {
     id: 'ghostface-vpn',
-    caseNumber: '01',
     status: 'published',
-    coverPattern: 'mesh',
     year: '2026',
     title: {
       en: 'GhostFaceVPN',
@@ -72,9 +66,7 @@ export const PROJECTS: readonly ProjectItem[] = [
   },
   {
     id: 'merts-platform',
-    caseNumber: '02',
     status: 'published',
-    coverPattern: 'grid',
     year: '2026',
     title: {
       en: 'MertsPlatform',
@@ -91,9 +83,7 @@ export const PROJECTS: readonly ProjectItem[] = [
   },
   {
     id: 'tree-tracker',
-    caseNumber: '03',
     status: 'published',
-    coverPattern: 'topo',
     year: '2025',
     title: {
       en: 'TreeTracker',
@@ -110,9 +100,7 @@ export const PROJECTS: readonly ProjectItem[] = [
   },
   {
     id: 'geeks-pro',
-    caseNumber: '04',
     status: 'published',
-    coverPattern: 'blocks',
     year: '2025',
     title: {
       en: 'GeeksPro',
@@ -129,9 +117,7 @@ export const PROJECTS: readonly ProjectItem[] = [
   },
   {
     id: 'enactus',
-    caseNumber: '05',
     status: 'published',
-    coverPattern: 'orbit',
     year: '2025',
     title: {
       en: 'Enactus',
