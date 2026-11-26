@@ -29,6 +29,7 @@ type SubmitState =
   | { readonly status: 'success'; readonly mode: 'endpoint' | 'mailto' }
   | { readonly status: 'error'; readonly message: string };
 
+const DEFAULT_CONTACT_ENDPOINT = '/api/contact';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function validateForm(values: ContactFormValues, errors: Dictionary['contact']['errors']): FieldErrors {
@@ -87,7 +88,8 @@ export function Contact({ message, onMessageChange }: ContactProps) {
     message: touched.message ? allErrors.message : undefined,
   };
 
-  const endpointUrl = getSafeExternalUrl(import.meta.env.VITE_CONTACT_ENDPOINT);
+  const endpointUrl =
+    getSafeExternalUrl(import.meta.env.VITE_CONTACT_ENDPOINT) ?? DEFAULT_CONTACT_ENDPOINT;
   const isSubmitting = submitState.status === 'loading';
 
   const submitForm = async () => {
@@ -99,12 +101,6 @@ export function Contact({ message, onMessageChange }: ContactProps) {
 
     if (website.trim().length > 0) {
       setSubmitState({ status: 'success', mode: 'endpoint' });
-      return;
-    }
-
-    if (!endpointUrl) {
-      window.location.href = buildMailtoHref(values);
-      setSubmitState({ status: 'success', mode: 'mailto' });
       return;
     }
 
@@ -124,10 +120,20 @@ export function Contact({ message, onMessageChange }: ContactProps) {
           name: name.trim(),
           email: email.trim(),
           message: message.trim(),
+          website,
           locale,
         }),
         signal: controller.signal,
       });
+
+      if (
+        response.status === 503 ||
+        (endpointUrl === DEFAULT_CONTACT_ENDPOINT && response.status === 404)
+      ) {
+        window.location.href = buildMailtoHref(values);
+        setSubmitState({ status: 'success', mode: 'mailto' });
+        return;
+      }
 
       if (!response.ok) {
         throw new Error(`HTTP ${response.status}`);
