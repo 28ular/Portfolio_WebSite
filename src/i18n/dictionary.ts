@@ -63,6 +63,7 @@ export interface Dictionary {
     readonly subtitle: string;
     readonly filterAll: string;
     readonly filterPublished: string;
+    readonly caseLabel: string;
     readonly badgeComingSoon: string;
     readonly badgeLive: string;
     readonly viewCode: string;
@@ -227,19 +228,20 @@ export const DICTIONARY: Readonly<Record<Locale, Dictionary>> = {
       eyebrow: 'Selected Work',
       title: 'Portfolio',
       subtitle:
-        'Curated showcase structured via a single typed config. Personal projects are being prepared and will appear here as they ship.',
+        'Commercial, educational, and social-impact products built across web, Telegram Mini Apps, and full-stack platforms. Filter by stack or domain.',
       filterAll: 'All',
       filterPublished: 'Published',
+      caseLabel: 'Case',
       badgeComingSoon: 'Coming soon',
       badgeLive: 'Published',
       viewCode: 'GitHub',
-      liveDemo: 'Live Demo',
+      liveDemo: 'Open Project',
       slotHint: 'Project slot ready — will be published soon',
       previewFallback: 'Preview unavailable',
-      emptyTitle: 'No published projects match this filter yet',
+      emptyTitle: 'No projects match this filter yet',
       emptyDescription:
-        'Projects are currently being finalized for public release. Reset the filter to see upcoming slots or get in touch directly.',
-      emptyReset: 'Show all slots',
+        'Try another category or reset the active filter to browse all showcased projects.',
+      emptyReset: 'Show all projects',
       emptyCta: 'Discuss a project',
     },
     contact: {
@@ -395,19 +397,20 @@ export const DICTIONARY: Readonly<Record<Locale, Dictionary>> = {
       eyebrow: 'Проекты',
       title: 'Портфолио',
       subtitle:
-        'Раздел подключён к единому типизированному конфигу. Личные проекты готовятся к публикации и будут добавляться сюда по мере релиза.',
+        'Коммерческие, образовательные и социальные продукты в вебе и Telegram Mini Apps. Используйте фильтры по направлениям и технологиям.',
       filterAll: 'Все',
       filterPublished: 'Опубликованные',
+      caseLabel: 'Кейс',
       badgeComingSoon: 'Скоро',
       badgeLive: 'Опубликован',
       viewCode: 'GitHub',
-      liveDemo: 'Демо',
+      liveDemo: 'Открыть проект',
       slotHint: 'Слот подготовлен — проект скоро появится здесь',
       previewFallback: 'Превью недоступно',
-      emptyTitle: 'Опубликованных проектов по этому фильтру пока нет',
+      emptyTitle: 'По этому фильтру проектов пока нет',
       emptyDescription:
-        'Проекты сейчас готовятся к публичному релизу. Сбрось фильтр, чтобы посмотреть подготовленные слоты, или напиши напрямую.',
-      emptyReset: 'Показать все слоты',
+        'Попробуйте другую категорию или сбросьте фильтр, чтобы увидеть все проекты витрины.',
+      emptyReset: 'Показать все проекты',
       emptyCta: 'Обсудить проект',
     },
     contact: {
