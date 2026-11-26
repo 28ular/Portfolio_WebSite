@@ -50,12 +50,6 @@ export interface DraftProjectSlot extends ProjectBase {
 
 export type ProjectItem = PublishedProject | DraftProjectSlot;
 
-/**
- * Единый конфиг портфолио.
- * Чтобы добавить новый проект: добавь объект со status: 'published',
- * заполни title/summary на en и ru, выбери tags, укажи previewUrl/githubUrl/demoUrl
- * (если ссылки нет — передай undefined, кнопка не отрендерится).
- */
 export const PROJECTS: readonly ProjectItem[] = [
   {
     id: 'ghostface-vpn',
@@ -68,8 +62,8 @@ export const PROJECTS: readonly ProjectItem[] = [
       ru: 'GhostFaceVPN',
     },
     summary: {
-      en: 'Commercial VPN service powered by a Telegram bot (@Ghost_Face_VPN_bot) with a custom Mini App, billing, and user dashboard. Automated subscription provisioning and renewals, multi-method payments (bank cards/SBP, crypto, Telegram Stars), referral system with internal balance, promo codes, smart traffic routing, and an admin panel.',
-      ru: 'Коммерческий VPN-сервис на базе Telegram-бота (@Ghost_Face_VPN_bot) с собственным Mini App, биллингом и личным кабинетом. Автоматическая выдача и продление подписок, приём платежей (банковские карты/СБП, криптовалюта, Telegram Stars), реферальная программа с внутренним балансом, промокоды, умная маршрутизация трафика и панель администрирования.',
+      en: 'Commercial Telegram VPN (@Ghost_Face_VPN_bot) with a custom Mini App, billing, and admin panel. Automated key delivery, renewals, card/SBP/crypto/Stars payments, and referral payouts run end-to-end without manual ops.',
+      ru: 'Коммерческий VPN в Telegram (@Ghost_Face_VPN_bot) с собственным Mini App, биллингом и админкой. Автовыдача и продление ключей, оплата картами/СБП, криптой и Stars, реферальный баланс и промокоды работают без участия менеджера.',
     },
     tags: ['Telegram Mini App', 'FinTech & Billing', 'Full-Stack', 'VPN'],
     previewUrl: undefined,
@@ -87,8 +81,8 @@ export const PROJECTS: readonly ProjectItem[] = [
       ru: 'MertsPlatform',
     },
     summary: {
-      en: 'Modern Learning Management System (LMS) for online education and student mentorship combining video lessons, hands-on practice, and mentor feedback. Automates homework submissions, progress tracking, and instant Telegram bot notifications, while giving mentors streamlined grading and group management tools.',
-      ru: 'Современная образовательная платформа (LMS) для онлайн-обучения и сопровождения студентов, объединяющая видеоуроки, практику и обратную связь от наставников. Автоматизирует учебный процесс: сдача домашних заданий, трекинг прогресса и мгновенные уведомления через Telegram-бота, а для менторов — удобная проверка работ и управление учебными группами.',
+      en: 'Course LMS with video lessons, homework submissions, mentor grading queues, and instant Telegram bot alerts. Replaced manual group tracking with clear progress visibility for students and mentors.',
+      ru: 'Учебная LMS для онлайн-курсов: видеоуроки, сдача домашек, проверка работ менторами и уведомления в Telegram-боте. Сняла ручную рутину по группам и дала студентам прозрачный трекинг прогресса.',
     },
     tags: ['React', 'TypeScript', 'EdTech / LMS', 'Telegram Bot'],
     previewUrl: undefined,
@@ -106,8 +100,8 @@ export const PROJECTS: readonly ProjectItem[] = [
       ru: 'TreeTracker',
     },
     summary: {
-      en: 'EcoTech digital platform for monitoring and accounting planted trees, making urban greening transparent and measurable. Tracks the condition, geolocation, and growth of every sapling on an interactive map, engaging volunteers, businesses, and local communities in restoring green spaces.',
-      ru: 'Экологический проект и цифровая платформа для мониторинга и учёта высаженных деревьев, делающая озеленение городов прозрачным и измеримым. Позволяет отслеживать состояние, геолокацию и рост каждого саженца на интерактивной карте, вовлекая волонтёров, бизнес и городские сообщества в восстановление зелёных зон.',
+      en: 'Interactive map service tracking planted urban trees with GPS coordinates and live health status. Gives volunteers and sponsors verifiable survival tracking instead of static spreadsheets.',
+      ru: 'Веб-сервис учёта городских посадок на интерактивной карте с геолокацией и статусом каждого саженца. Помогает волонтёрам и партнёрам контролировать приживаемость деревьев вместо таблиц и бумажных отчётов.',
     },
     tags: ['Web Platform', 'Interactive Map', 'EcoTech', 'UI/UX'],
     previewUrl: undefined,
@@ -125,8 +119,8 @@ export const PROJECTS: readonly ProjectItem[] = [
       ru: 'GeeksPro',
     },
     summary: {
-      en: 'IT studio and career accelerator at Geeks IT Academy where graduates and junior developers gain real-world commercial experience under senior mentorship. Teams deliver real business orders and build in-house digital products through the full development lifecycle — from UI/UX design to production launch.',
-      ru: 'IT-студия и карьерный акселератор на базе IT-академии Geeks, где выпускники и начинающие разработчики получают первый реальный коммерческий опыт под руководством менторов. Команды работают над заказами от бизнеса и созданием собственных цифровых продуктов, проходя полный цикл разработки — от проектирования интерфейса до запуска сервиса.',
+      en: 'Product studio and accelerator at Geeks where junior developers ship client orders and internal apps under senior review. Bridges graduates straight into real production work.',
+      ru: 'IT-студия и акселератор при Geeks, где джуны под ревью менторов делают коммерческие заказы и внутренние продукты. Выпускники выходят на рынок с реальными продакшен-кейсами в портфолио.',
     },
     tags: ['Web Development', 'UI/UX', 'Product Studio', 'Full-Stack'],
     previewUrl: undefined,
@@ -144,8 +138,8 @@ export const PROJECTS: readonly ProjectItem[] = [
       ru: 'Enactus',
     },
     summary: {
-      en: 'Digital showcase and initiatives within Enactus, an international non-profit organization uniting students, entrepreneurs, and business leaders to launch sustainable social and environmental startups addressing regional challenges.',
-      ru: 'Цифровая витрина и проекты в рамках международной некоммерческой организации Enactus, объединяющей студентов, предпринимателей и лидеров бизнеса для запуска социальных и экологических стартапов, решающих реальные задачи региона.',
+      en: 'Web showcase for student-led social and environmental startups within Enactus. Gives teams a clean public presence for regional partners, judges, and sponsors.',
+      ru: 'Веб-витрина студенческих социальных и эко-стартапов в рамках Enactus. Помогает командам презентовать результаты проектов партнёрам, жюри и донорам региона.',
     },
     tags: ['Social Impact', 'Startup', 'Web Platform'],
     previewUrl: undefined,

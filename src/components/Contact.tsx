@@ -1,8 +1,10 @@
 import { useState, type FormEvent } from 'react';
+import { motion } from 'motion/react';
 import { PROFILE } from '../data/profile';
 import { useCopyText } from '../hooks/useCopyText';
 import type { Dictionary, Locale } from '../i18n/dictionary';
 import { useLocale } from '../i18n/useLocale';
+import { fadeUpItem, staggerContainer, TACTILE_BUTTON, VIEWPORT } from '../lib/motion';
 import {
   ArrowUpRightIcon,
   CheckIcon,
@@ -168,23 +170,37 @@ export function Contact({ message, onMessageChange }: ContactProps) {
         : t.contact.copyRequestText;
 
   return (
-    <section id="contactme" className="scroll-mt-20 py-16 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#FD6F00]">
-            {t.contact.eyebrow}
-          </p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#F5F5F7] sm:text-4xl">
-            {t.contact.title}
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#A8A8B3] sm:text-lg">
+    <section id="contactme" className="scroll-mt-20 py-20 sm:py-28">
+      <div className="mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-14">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT}
+          variants={fadeUpItem}
+          className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12"
+        >
+          <div className="lg:col-span-6">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#FD6F00]">
+              {t.contact.eyebrow}
+            </p>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#F5F5F7] sm:text-5xl">
+              {t.contact.title}
+            </h2>
+          </div>
+          <p className="text-base leading-relaxed text-[#A1A1AA] sm:text-lg lg:col-span-5 lg:col-start-8">
             {t.contact.subtitle}
           </p>
-        </div>
+        </motion.div>
 
-        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="space-y-4 lg:col-span-5">
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#A8A8B3]">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT}
+          variants={staggerContainer}
+          className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12"
+        >
+          <motion.div variants={fadeUpItem} className="space-y-4 lg:col-span-5">
+            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#7D7D87]">
               {t.contact.directTitle}
             </h3>
 
@@ -192,14 +208,14 @@ export function Contact({ message, onMessageChange }: ContactProps) {
               href={PROFILE.telegramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#16161A] p-5 transition-colors duration-150 hover:border-[#FD6F00]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00]"
+              className="group flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#141418] p-5 transition-colors duration-150 hover:border-[#FD6F00]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00]"
             >
               <div className="flex items-center gap-4">
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FD6F00]/10 text-[#FD6F00]">
+                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#0B0B0D] text-[#FD6F00]">
                   <TelegramIcon className="h-5 w-5" />
                 </span>
                 <div>
-                  <p className="font-mono text-xs uppercase tracking-wider text-[#8A8A96]">
+                  <p className="font-mono text-xs uppercase tracking-wider text-[#7D7D87]">
                     {t.contact.telegramLabel}
                   </p>
                   <p className="mt-0.5 text-base font-semibold text-[#F5F5F7] group-hover:text-[#FD6F00]">
@@ -207,34 +223,33 @@ export function Contact({ message, onMessageChange }: ContactProps) {
                   </p>
                 </div>
               </div>
-              <ArrowUpRightIcon className="h-4 w-4 text-[#8A8A96] transition-colors group-hover:text-[#FD6F00]" />
+              <ArrowUpRightIcon className="h-4 w-4 text-[#7D7D87] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FD6F00]" />
             </a>
 
-            <div className="rounded-2xl border border-white/[0.08] bg-[#16161A] p-5">
-              <div className="flex items-start justify-between gap-3">
-                <a
-                  href={`mailto:${PROFILE.email}`}
-                  className="group flex min-w-0 flex-1 items-center gap-4 focus-visible:rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00]"
-                >
-                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FD6F00]/10 text-[#FD6F00]">
-                    <MailIcon className="h-5 w-5" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="font-mono text-xs uppercase tracking-wider text-[#8A8A96]">
-                      {t.contact.emailLabel}
-                    </p>
-                    <p className="mt-0.5 break-all text-base font-semibold text-[#F5F5F7] transition-colors group-hover:text-[#FD6F00]">
-                      {PROFILE.email}
-                    </p>
-                  </div>
-                </a>
-              </div>
+            <div className="rounded-2xl border border-white/10 bg-[#141418] p-5">
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className="group flex min-w-0 items-center gap-4 focus-visible:rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00]"
+              >
+                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#0B0B0D] text-[#FD6F00]">
+                  <MailIcon className="h-5 w-5" />
+                </span>
+                <div className="min-w-0">
+                  <p className="font-mono text-xs uppercase tracking-wider text-[#7D7D87]">
+                    {t.contact.emailLabel}
+                  </p>
+                  <p className="mt-0.5 break-all text-base font-semibold text-[#F5F5F7] transition-colors group-hover:text-[#FD6F00]">
+                    {PROFILE.email}
+                  </p>
+                </div>
+              </a>
 
-              <div className="mt-4 border-t border-white/[0.06] pt-3">
-                <button
+              <div className="mt-4 border-t border-white/10 pt-3.5">
+                <motion.button
                   type="button"
                   onClick={() => void copyEmail(PROFILE.email)}
-                  className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-xl border border-white/10 bg-[#0E0E10] px-3.5 text-xs font-medium text-[#D4D4DC] transition-colors duration-150 hover:border-[#FD6F00]/60 hover:text-[#FD6F00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00]"
+                  {...TACTILE_BUTTON}
+                  className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-xl border border-white/10 bg-[#0B0B0D] px-3.5 text-xs font-medium text-[#D4D4DC] transition-colors duration-150 hover:border-[#FD6F00]/60 hover:text-[#FD6F00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00]"
                 >
                   {copyEmailStatus === 'copied' ? (
                     <CheckIcon className="h-4 w-4 text-[#FD6F00]" />
@@ -242,20 +257,20 @@ export function Contact({ message, onMessageChange }: ContactProps) {
                     <CopyIcon className="h-4 w-4" />
                   )}
                   <span aria-live="polite">{copyEmailLabel}</span>
-                </button>
+                </motion.button>
               </div>
             </div>
 
             <a
               href={PROFILE.phoneHref}
-              className="group flex items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#16161A] p-5 transition-colors duration-150 hover:border-[#FD6F00]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00]"
+              className="group flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#141418] p-5 transition-colors duration-150 hover:border-[#FD6F00]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00]"
             >
               <div className="flex items-center gap-4">
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FD6F00]/10 text-[#FD6F00]">
+                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#0B0B0D] text-[#FD6F00]">
                   <PhoneIcon className="h-5 w-5" />
                 </span>
                 <div>
-                  <p className="font-mono text-xs uppercase tracking-wider text-[#8A8A96]">
+                  <p className="font-mono text-xs uppercase tracking-wider text-[#7D7D87]">
                     {t.contact.phoneLabel}
                   </p>
                   <p className="mt-0.5 text-base font-semibold text-[#F5F5F7] group-hover:text-[#FD6F00]">
@@ -263,21 +278,21 @@ export function Contact({ message, onMessageChange }: ContactProps) {
                   </p>
                 </div>
               </div>
-              <ArrowUpRightIcon className="h-4 w-4 text-[#8A8A96] transition-colors group-hover:text-[#FD6F00]" />
+              <ArrowUpRightIcon className="h-4 w-4 text-[#7D7D87] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FD6F00]" />
             </a>
 
             <a
               href={PROFILE.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#16161A] p-5 transition-colors duration-150 hover:border-[#FD6F00]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00]"
+              className="group flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#141418] p-5 transition-colors duration-150 hover:border-[#FD6F00]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00]"
             >
               <div className="flex items-center gap-4">
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FD6F00]/10 text-[#FD6F00]">
+                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#0B0B0D] text-[#FD6F00]">
                   <GitHubIcon className="h-5 w-5" />
                 </span>
                 <div>
-                  <p className="font-mono text-xs uppercase tracking-wider text-[#8A8A96]">
+                  <p className="font-mono text-xs uppercase tracking-wider text-[#7D7D87]">
                     {t.contact.githubLabel}
                   </p>
                   <p className="mt-0.5 text-base font-semibold text-[#F5F5F7] group-hover:text-[#FD6F00]">
@@ -285,22 +300,22 @@ export function Contact({ message, onMessageChange }: ContactProps) {
                   </p>
                 </div>
               </div>
-              <ArrowUpRightIcon className="h-4 w-4 text-[#8A8A96] transition-colors group-hover:text-[#FD6F00]" />
+              <ArrowUpRightIcon className="h-4 w-4 text-[#7D7D87] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FD6F00]" />
             </a>
-          </div>
+          </motion.div>
 
-          <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-white/[0.08] bg-[#16161A] p-6 sm:p-8">
+          <motion.div variants={fadeUpItem} className="lg:col-span-7">
+            <div className="rounded-2xl border border-white/10 bg-[#141418] p-7 sm:p-9">
               <h3 className="text-xl font-semibold text-[#F5F5F7]">{t.contact.formTitle}</h3>
 
               {submitState.status === 'sent' ? (
                 <div
                   role="status"
                   aria-live="polite"
-                  className="mt-6 rounded-2xl border border-[#FD6F00]/30 bg-[#FD6F00]/10 p-6"
+                  className="mt-6 rounded-2xl border border-[#FD6F00]/35 bg-[#0B0B0D] p-6"
                 >
-                  <div className="flex items-center gap-3 text-[#FFA35C]">
-                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FD6F00]/20">
+                  <div className="flex items-center gap-3">
+                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FD6F00]/15">
                       <CheckIcon className="h-5 w-5 text-[#FD6F00]" />
                     </span>
                     <h4 className="text-lg font-semibold text-[#F5F5F7]">
@@ -308,32 +323,34 @@ export function Contact({ message, onMessageChange }: ContactProps) {
                     </h4>
                   </div>
 
-                  <p className="mt-3 text-sm leading-relaxed text-[#D4D4DC]">
+                  <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA]">
                     {t.contact.successTelegramBody}
                   </p>
 
                   {submitState.formattedText && (
-                    <pre className="mt-4 max-h-48 overflow-auto whitespace-pre-wrap rounded-xl border border-white/10 bg-[#0E0E10] p-4 font-mono text-xs leading-relaxed text-[#D4D4DC]">
+                    <pre className="mt-4 max-h-48 overflow-auto whitespace-pre-wrap rounded-xl border border-white/10 bg-[#141418] p-4 font-mono text-xs leading-relaxed text-[#D4D4DC]">
                       {submitState.formattedText}
                     </pre>
                   )}
 
                   <div className="mt-6 flex flex-wrap gap-3">
-                    <a
+                    <motion.a
                       href={submitState.telegramHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#FD6F00] px-5 text-sm font-semibold text-[#0E0E10] transition-colors duration-150 hover:bg-[#FF8524] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00]"
+                      {...TACTILE_BUTTON}
+                      className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#FD6F00] px-5 text-sm font-semibold text-[#0B0B0D] transition-colors duration-150 hover:bg-[#FF821F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00]"
                     >
                       <TelegramIcon className="h-4 w-4" />
                       <span>{t.contact.openTelegramAgain}</span>
-                    </a>
+                    </motion.a>
 
                     {submitState.formattedText && (
-                      <button
+                      <motion.button
                         type="button"
                         onClick={() => void copyRequest(submitState.formattedText)}
-                        className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-white/15 bg-[#0E0E10] px-4 text-sm font-semibold text-[#F5F5F7] transition-colors duration-150 hover:border-[#FD6F00]/60 hover:text-[#FD6F00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00]"
+                        {...TACTILE_BUTTON}
+                        className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-white/15 bg-[#141418] px-4 text-sm font-semibold text-[#F5F5F7] transition-colors duration-150 hover:border-[#FD6F00]/60 hover:text-[#FD6F00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00]"
                       >
                         {copyRequestStatus === 'copied' ? (
                           <CheckIcon className="h-4 w-4 text-[#FD6F00]" />
@@ -341,16 +358,17 @@ export function Contact({ message, onMessageChange }: ContactProps) {
                           <CopyIcon className="h-4 w-4" />
                         )}
                         <span aria-live="polite">{copyRequestLabel}</span>
-                      </button>
+                      </motion.button>
                     )}
 
-                    <button
+                    <motion.button
                       type="button"
                       onClick={resetAfterSent}
-                      className="inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-white/10 px-4 text-sm font-medium text-[#A8A8B3] transition-colors duration-150 hover:border-white/25 hover:text-[#F5F5F7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00]"
+                      {...TACTILE_BUTTON}
+                      className="inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-white/10 px-4 text-sm font-medium text-[#A1A1AA] transition-colors duration-150 hover:border-white/25 hover:text-[#F5F5F7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00]"
                     >
                       {t.contact.sendAnother}
-                    </button>
+                    </motion.button>
                   </div>
                 </div>
               ) : (
@@ -388,7 +406,7 @@ export function Contact({ message, onMessageChange }: ContactProps) {
                         aria-describedby={visibleErrors.name ? 'contact-name-error' : undefined}
                         onBlur={() => setTouched((prev) => ({ ...prev, name: true }))}
                         onChange={(e) => setName(e.target.value)}
-                        className={`mt-2 block min-h-12 w-full rounded-xl border bg-[#0E0E10] px-4 text-sm text-[#F5F5F7] placeholder:text-[#787886] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00] ${
+                        className={`mt-2 block min-h-12 w-full rounded-xl border bg-[#0B0B0D] px-4 text-sm text-[#F5F5F7] placeholder:text-[#70707C] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00] ${
                           visibleErrors.name ? 'border-red-500/80' : 'border-white/10 hover:border-white/20'
                         }`}
                       />
@@ -418,7 +436,7 @@ export function Contact({ message, onMessageChange }: ContactProps) {
                         aria-describedby={visibleErrors.email ? 'contact-email-error' : undefined}
                         onBlur={() => setTouched((prev) => ({ ...prev, email: true }))}
                         onChange={(e) => setEmail(e.target.value)}
-                        className={`mt-2 block min-h-12 w-full rounded-xl border bg-[#0E0E10] px-4 text-sm text-[#F5F5F7] placeholder:text-[#787886] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00] ${
+                        className={`mt-2 block min-h-12 w-full rounded-xl border bg-[#0B0B0D] px-4 text-sm text-[#F5F5F7] placeholder:text-[#70707C] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00] ${
                           visibleErrors.email ? 'border-red-500/80' : 'border-white/10 hover:border-white/20'
                         }`}
                       />
@@ -448,7 +466,7 @@ export function Contact({ message, onMessageChange }: ContactProps) {
                       aria-describedby={visibleErrors.message ? 'contact-message-error' : undefined}
                       onBlur={() => setTouched((prev) => ({ ...prev, message: true }))}
                       onChange={(e) => onMessageChange(e.target.value)}
-                      className={`mt-2 block w-full resize-y rounded-xl border bg-[#0E0E10] p-4 text-sm leading-relaxed text-[#F5F5F7] placeholder:text-[#787886] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00] ${
+                      className={`mt-2 block w-full resize-y rounded-xl border bg-[#0B0B0D] p-4 text-sm leading-relaxed text-[#F5F5F7] placeholder:text-[#70707C] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00] ${
                         visibleErrors.message ? 'border-red-500/80' : 'border-white/10 hover:border-white/20'
                       }`}
                     />
@@ -460,19 +478,20 @@ export function Contact({ message, onMessageChange }: ContactProps) {
                   </div>
 
                   <div className="pt-1">
-                    <button
+                    <motion.button
                       type="submit"
-                      className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#FD6F00] px-6 text-base font-semibold text-[#0E0E10] transition-colors duration-150 hover:bg-[#FF8524] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00] focus-visible:ring-offset-2 focus-visible:ring-offset-[#16161A] sm:w-auto"
+                      {...TACTILE_BUTTON}
+                      className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#FD6F00] px-7 text-base font-semibold text-[#0B0B0D] transition-colors duration-150 hover:bg-[#FF821F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00] focus-visible:ring-offset-2 focus-visible:ring-offset-[#141418] sm:w-auto"
                     >
                       <TelegramIcon className="h-4 w-4" />
                       <span>{t.contact.submit}</span>
-                    </button>
+                    </motion.button>
                   </div>
                 </form>
               )}
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   );

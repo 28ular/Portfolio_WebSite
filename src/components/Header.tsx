@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
+import { motion } from 'motion/react';
 import { LOCALES, type Locale, type NavSectionId } from '../i18n/dictionary';
 import { useLocale } from '../i18n/useLocale';
 import { NAV_SECTIONS, PROFILE } from '../data/profile';
+import { TACTILE_BUTTON } from '../lib/motion';
 import { CloseIcon, MenuIcon } from './Icons';
 
 function LocaleSwitcher({
@@ -17,7 +19,7 @@ function LocaleSwitcher({
     <div
       role="group"
       aria-label={ariaLabel}
-      className="inline-flex items-center rounded-xl border border-white/10 bg-[#16161A] p-1"
+      className="inline-flex items-center rounded-xl border border-white/10 bg-[#141418] p-1"
     >
       {LOCALES.map((code) => {
         const active = locale === code;
@@ -29,8 +31,8 @@ function LocaleSwitcher({
             onClick={() => onChange(code)}
             className={`cursor-pointer rounded-lg px-2.5 py-1 font-mono text-xs font-semibold uppercase tracking-wider transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00] ${
               active
-                ? 'bg-[#FD6F00] text-[#0E0E10]'
-                : 'text-[#A8A8B3] hover:text-[#F5F5F7]'
+                ? 'bg-[#FD6F00] text-[#0B0B0D]'
+                : 'text-[#A1A1AA] hover:text-[#F5F5F7]'
             }`}
           >
             {code}
@@ -93,8 +95,8 @@ export function Header() {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#0E0E10]/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:h-20 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0B0B0D]/85 backdrop-blur-md">
+      <div className="mx-auto flex h-16 w-full max-w-[1480px] items-center justify-between gap-4 px-5 sm:h-20 sm:px-8 lg:px-14">
         <a
           href="#home"
           onClick={closeMenu}
@@ -112,10 +114,10 @@ export function Header() {
                 key={id}
                 href={`#${id}`}
                 aria-current={isActive ? 'location' : undefined}
-                className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00] ${
+                className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00] ${
                   isActive
                     ? 'bg-white/[0.06] text-[#FD6F00]'
-                    : 'text-[#A8A8B3] hover:bg-white/[0.04] hover:text-[#F5F5F7]'
+                    : 'text-[#A1A1AA] hover:bg-white/[0.04] hover:text-[#F5F5F7]'
                 }`}
               >
                 {t.nav.items[id]}
@@ -124,7 +126,7 @@ export function Header() {
           })}
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-3">
           <div className="hidden md:block">
             <LocaleSwitcher
               locale={locale}
@@ -133,12 +135,13 @@ export function Header() {
             />
           </div>
 
-          <a
+          <motion.a
             href="#contactme"
-            className="hidden h-10 items-center justify-center rounded-xl bg-[#FD6F00] px-4 text-sm font-semibold text-[#0E0E10] transition-colors duration-150 hover:bg-[#FF8524] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0E0E10] sm:inline-flex"
+            {...TACTILE_BUTTON}
+            className="hidden h-10 items-center justify-center rounded-xl bg-[#FD6F00] px-5 text-sm font-semibold text-[#0B0B0D] transition-colors duration-150 hover:bg-[#FF821F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0B0D] sm:inline-flex"
           >
             {t.nav.hireMe}
-          </a>
+          </motion.a>
 
           <button
             type="button"
@@ -146,7 +149,7 @@ export function Header() {
             aria-controls="mobile-nav"
             aria-label={menuOpen ? t.nav.closeMenu : t.nav.openMenu}
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-white/10 bg-[#16161A] text-[#F5F5F7] transition-colors duration-150 hover:border-[#FD6F00]/50 hover:text-[#FD6F00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00] md:hidden"
+            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-white/10 bg-[#141418] text-[#F5F5F7] transition-colors duration-150 hover:border-[#FD6F00]/50 hover:text-[#FD6F00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00] md:hidden"
           >
             {menuOpen ? <CloseIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
           </button>
@@ -158,11 +161,11 @@ export function Header() {
           <div
             aria-hidden="true"
             onClick={closeMenu}
-            className="fixed inset-x-0 bottom-0 top-16 z-30 bg-black/70 backdrop-blur-xs sm:top-20 md:hidden"
+            className="fixed inset-x-0 bottom-0 top-16 z-30 bg-black/75 backdrop-blur-xs sm:top-20 md:hidden"
           />
           <div
             id="mobile-nav"
-            className="relative z-40 border-b border-white/10 bg-[#121216] px-4 pb-6 pt-4 shadow-2xl md:hidden"
+            className="relative z-40 border-b border-white/10 bg-[#111115] px-5 pb-6 pt-4 shadow-2xl md:hidden"
           >
             <nav aria-label="Mobile" className="flex flex-col gap-1">
               {NAV_SECTIONS.map((id) => {
@@ -185,7 +188,7 @@ export function Header() {
               })}
             </nav>
 
-            <div className="mt-4 flex items-center justify-between gap-4 border-t border-white/[0.08] pt-4">
+            <div className="mt-4 flex items-center justify-between gap-4 border-t border-white/10 pt-4">
               <LocaleSwitcher
                 locale={locale}
                 onChange={setLocale}
@@ -195,7 +198,7 @@ export function Header() {
               <a
                 href="#contactme"
                 onClick={closeMenu}
-                className="inline-flex min-h-11 flex-1 items-center justify-center rounded-xl bg-[#FD6F00] px-4 text-sm font-semibold text-[#0E0E10] transition-colors duration-150 hover:bg-[#FF8524] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00]"
+                className="inline-flex min-h-11 flex-1 items-center justify-center rounded-xl bg-[#FD6F00] px-4 text-sm font-semibold text-[#0B0B0D] transition-colors duration-150 hover:bg-[#FF821F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00]"
               >
                 {t.nav.hireMe}
               </a>
