@@ -1,10 +1,9 @@
 import { useState, type FormEvent } from 'react';
-import { getSafeExternalUrl, PROFILE } from '../data/profile';
+import { PROFILE } from '../data/profile';
 import { useCopyText } from '../hooks/useCopyText';
-import type { Dictionary } from '../i18n/dictionary';
+import type { Dictionary, Locale } from '../i18n/dictionary';
 import { useLocale } from '../i18n/useLocale';
 import {
-  AlertCircleIcon,
   ArrowUpRightIcon,
   CheckIcon,
   CopyIcon,
@@ -25,11 +24,12 @@ type FieldErrors = Partial<Record<'name' | 'email' | 'message', string>>;
 
 type SubmitState =
   | { readonly status: 'idle' }
-  | { readonly status: 'loading' }
-  | { readonly status: 'success'; readonly mode: 'endpoint' | 'mailto' }
-  | { readonly status: 'error'; readonly message: string };
+  | {
+      readonly status: 'sent';
+      readonly formattedText: string;
+      readonly telegramHref: string;
+    };
 
-const DEFAULT_CONTACT_ENDPOINT = '/api/contact';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function validateForm(values: ContactFormValues, errors: Dictionary['contact']['errors']): FieldErrors {
@@ -59,10 +59,36 @@ function validateForm(values: ContactFormValues, errors: Dictionary['contact']['
   return result;
 }
 
-function buildMailtoHref(values: ContactFormValues): string {
-  const subject = `Portfolio inquiry from ${values.name.trim()}`;
-  const body = `Name: ${values.name.trim()}\nEmail: ${values.email.trim()}\n\n${values.message.trim()}`;
-  return `mailto:${PROFILE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+function formatTelegramInquiry(values: ContactFormValues, locale: Locale): string {
+  const name = values.name.trim();
+  const email = values.email.trim();
+  const message = values.message.trim();
+
+  if (locale === 'ru') {
+    return [
+      'Новая заявка с портфолио ULAR.',
+      '',
+      `Имя: ${name}`,
+      `Email: ${email}`,
+      '',
+      'Сообщение:',
+      message,
+    ].join('\n');
+  }
+
+  return [
+    'New inquiry from ULAR. portfolio',
+    '',
+    `Name: ${name}`,
+    `Email: ${email}`,
+    '',
+    'Message:',
+    message,
+  ].join('\n');
+}
+
+function buildTelegramDmUrl(formattedText: string): string {
+  return `${PROFILE.telegramUrl}?text=${encodeURIComponent(formattedText)}`;
 }
 
 interface ContactProps {
@@ -72,7 +98,8 @@ interface ContactProps {
 
 export function Contact({ message, onMessageChange }: ContactProps) {
   const { locale, t } = useLocale();
-  const { status: copyStatus, copy } = useCopyText();
+  const { status: copyEmailStatus, copy: copyEmail } = useCopyText();
+  const { status: copyRequestStatus, copy: copyRequest } = useCopyText();
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -88,11 +115,8 @@ export function Contact({ message, onMessageChange }: ContactProps) {
     message: touched.message ? allErrors.message : undefined,
   };
 
-  const endpointUrl =
-    getSafeExternalUrl(import.meta.env.VITE_CONTACT_ENDPOINT) ?? DEFAULT_CONTACT_ENDPOINT;
-  const isSubmitting = submitState.status === 'loading';
-
-  const submitForm = async () => {
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     setTouched({ name: true, email: true, message: true });
 
     if (Object.keys(allErrors).length > 0) {
@@ -100,77 +124,48 @@ export function Contact({ message, onMessageChange }: ContactProps) {
     }
 
     if (website.trim().length > 0) {
-      setSubmitState({ status: 'success', mode: 'endpoint' });
+      setSubmitState({
+        status: 'sent',
+        formattedText: '',
+        telegramHref: PROFILE.telegramUrl,
+      });
       return;
     }
 
-    setSubmitState({ status: 'loading' });
+    const formattedText = formatTelegramInquiry(values, locale);
+    const telegramHref = buildTelegramDmUrl(formattedText);
 
-    const controller = new AbortController();
-    const timeoutId = window.setTimeout(() => controller.abort(), 10000);
+    window.open(telegramHref, '_blank', 'noopener,noreferrer');
 
-    try {
-      const response = await fetch(endpointUrl, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          name: name.trim(),
-          email: email.trim(),
-          message: message.trim(),
-          website,
-          locale,
-        }),
-        signal: controller.signal,
-      });
-
-      if (
-        response.status === 503 ||
-        (endpointUrl === DEFAULT_CONTACT_ENDPOINT && response.status === 404)
-      ) {
-        window.location.href = buildMailtoHref(values);
-        setSubmitState({ status: 'success', mode: 'mailto' });
-        return;
-      }
-
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
-
-      setName('');
-      setEmail('');
-      onMessageChange('');
-      setTouched({});
-      setSubmitState({ status: 'success', mode: 'endpoint' });
-    } catch (error) {
-      const isAbort = error instanceof DOMException && error.name === 'AbortError';
-      setSubmitState({
-        status: 'error',
-        message: isAbort ? t.contact.errors.networkTimeout : t.contact.errors.submitFailed,
-      });
-    } finally {
-      window.clearTimeout(timeoutId);
-    }
+    setName('');
+    setEmail('');
+    onMessageChange('');
+    setTouched({});
+    setSubmitState({
+      status: 'sent',
+      formattedText,
+      telegramHref,
+    });
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    void submitForm();
-  };
-
-  const resetAfterSuccess = () => {
+  const resetAfterSent = () => {
     setSubmitState({ status: 'idle' });
     setTouched({});
   };
 
-  const copyLabel =
-    copyStatus === 'copied'
+  const copyEmailLabel =
+    copyEmailStatus === 'copied'
       ? t.contact.copiedEmail
-      : copyStatus === 'error'
+      : copyEmailStatus === 'error'
         ? t.contact.copyFailed
         : t.contact.copyEmail;
+
+  const copyRequestLabel =
+    copyRequestStatus === 'copied'
+      ? t.contact.copiedRequestText
+      : copyRequestStatus === 'error'
+        ? t.contact.copyFailed
+        : t.contact.copyRequestText;
 
   return (
     <section id="contactme" className="scroll-mt-20 py-16 sm:py-24">
@@ -238,15 +233,15 @@ export function Contact({ message, onMessageChange }: ContactProps) {
               <div className="mt-4 border-t border-white/[0.06] pt-3">
                 <button
                   type="button"
-                  onClick={() => void copy(PROFILE.email)}
+                  onClick={() => void copyEmail(PROFILE.email)}
                   className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-xl border border-white/10 bg-[#0E0E10] px-3.5 text-xs font-medium text-[#D4D4DC] transition-colors duration-150 hover:border-[#FD6F00]/60 hover:text-[#FD6F00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00]"
                 >
-                  {copyStatus === 'copied' ? (
+                  {copyEmailStatus === 'copied' ? (
                     <CheckIcon className="h-4 w-4 text-[#FD6F00]" />
                   ) : (
                     <CopyIcon className="h-4 w-4" />
                   )}
-                  <span aria-live="polite">{copyLabel}</span>
+                  <span aria-live="polite">{copyEmailLabel}</span>
                 </button>
               </div>
             </div>
@@ -298,46 +293,64 @@ export function Contact({ message, onMessageChange }: ContactProps) {
             <div className="rounded-2xl border border-white/[0.08] bg-[#16161A] p-6 sm:p-8">
               <h3 className="text-xl font-semibold text-[#F5F5F7]">{t.contact.formTitle}</h3>
 
-              {submitState.status === 'success' ? (
+              {submitState.status === 'sent' ? (
                 <div
                   role="status"
                   aria-live="polite"
                   className="mt-6 rounded-2xl border border-[#FD6F00]/30 bg-[#FD6F00]/10 p-6"
                 >
                   <div className="flex items-center gap-3 text-[#FFA35C]">
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#FD6F00]/20">
+                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FD6F00]/20">
                       <CheckIcon className="h-5 w-5 text-[#FD6F00]" />
                     </span>
                     <h4 className="text-lg font-semibold text-[#F5F5F7]">
-                      {submitState.mode === 'endpoint'
-                        ? t.contact.successEndpointTitle
-                        : t.contact.successMailtoTitle}
+                      {t.contact.successTelegramTitle}
                     </h4>
                   </div>
 
                   <p className="mt-3 text-sm leading-relaxed text-[#D4D4DC]">
-                    {submitState.mode === 'endpoint'
-                      ? t.contact.successEndpointBody
-                      : t.contact.successMailtoBody}
+                    {t.contact.successTelegramBody}
                   </p>
 
+                  {submitState.formattedText && (
+                    <pre className="mt-4 max-h-48 overflow-auto whitespace-pre-wrap rounded-xl border border-white/10 bg-[#0E0E10] p-4 font-mono text-xs leading-relaxed text-[#D4D4DC]">
+                      {submitState.formattedText}
+                    </pre>
+                  )}
+
                   <div className="mt-6 flex flex-wrap gap-3">
+                    <a
+                      href={submitState.telegramHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#FD6F00] px-5 text-sm font-semibold text-[#0E0E10] transition-colors duration-150 hover:bg-[#FF8524] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00]"
+                    >
+                      <TelegramIcon className="h-4 w-4" />
+                      <span>{t.contact.openTelegramAgain}</span>
+                    </a>
+
+                    {submitState.formattedText && (
+                      <button
+                        type="button"
+                        onClick={() => void copyRequest(submitState.formattedText)}
+                        className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-white/15 bg-[#0E0E10] px-4 text-sm font-semibold text-[#F5F5F7] transition-colors duration-150 hover:border-[#FD6F00]/60 hover:text-[#FD6F00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00]"
+                      >
+                        {copyRequestStatus === 'copied' ? (
+                          <CheckIcon className="h-4 w-4 text-[#FD6F00]" />
+                        ) : (
+                          <CopyIcon className="h-4 w-4" />
+                        )}
+                        <span aria-live="polite">{copyRequestLabel}</span>
+                      </button>
+                    )}
+
                     <button
                       type="button"
-                      onClick={resetAfterSuccess}
-                      className="min-h-11 cursor-pointer rounded-xl bg-[#FD6F00] px-5 text-sm font-semibold text-[#0E0E10] transition-colors duration-150 hover:bg-[#FF8524] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00]"
+                      onClick={resetAfterSent}
+                      className="inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-white/10 px-4 text-sm font-medium text-[#A8A8B3] transition-colors duration-150 hover:border-white/25 hover:text-[#F5F5F7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00]"
                     >
                       {t.contact.sendAnother}
                     </button>
-                    <a
-                      href={PROFILE.telegramUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/15 bg-[#0E0E10] px-5 text-sm font-semibold text-[#F5F5F7] transition-colors duration-150 hover:border-[#FD6F00]/60 hover:text-[#FD6F00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00]"
-                    >
-                      <TelegramIcon className="h-4 w-4" />
-                      <span>{t.contact.fallbackTelegram}</span>
-                    </a>
                   </div>
                 </div>
               ) : (
@@ -371,12 +384,11 @@ export function Contact({ message, onMessageChange }: ContactProps) {
                         autoComplete="name"
                         placeholder={t.contact.namePlaceholder}
                         value={name}
-                        disabled={isSubmitting}
                         aria-invalid={Boolean(visibleErrors.name)}
                         aria-describedby={visibleErrors.name ? 'contact-name-error' : undefined}
                         onBlur={() => setTouched((prev) => ({ ...prev, name: true }))}
                         onChange={(e) => setName(e.target.value)}
-                        className={`mt-2 block min-h-12 w-full rounded-xl border bg-[#0E0E10] px-4 text-sm text-[#F5F5F7] placeholder:text-[#787886] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00] disabled:cursor-not-allowed disabled:opacity-60 ${
+                        className={`mt-2 block min-h-12 w-full rounded-xl border bg-[#0E0E10] px-4 text-sm text-[#F5F5F7] placeholder:text-[#787886] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00] ${
                           visibleErrors.name ? 'border-red-500/80' : 'border-white/10 hover:border-white/20'
                         }`}
                       />
@@ -402,12 +414,11 @@ export function Contact({ message, onMessageChange }: ContactProps) {
                         autoComplete="email"
                         placeholder={t.contact.emailPlaceholder}
                         value={email}
-                        disabled={isSubmitting}
                         aria-invalid={Boolean(visibleErrors.email)}
                         aria-describedby={visibleErrors.email ? 'contact-email-error' : undefined}
                         onBlur={() => setTouched((prev) => ({ ...prev, email: true }))}
                         onChange={(e) => setEmail(e.target.value)}
-                        className={`mt-2 block min-h-12 w-full rounded-xl border bg-[#0E0E10] px-4 text-sm text-[#F5F5F7] placeholder:text-[#787886] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00] disabled:cursor-not-allowed disabled:opacity-60 ${
+                        className={`mt-2 block min-h-12 w-full rounded-xl border bg-[#0E0E10] px-4 text-sm text-[#F5F5F7] placeholder:text-[#787886] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00] ${
                           visibleErrors.email ? 'border-red-500/80' : 'border-white/10 hover:border-white/20'
                         }`}
                       />
@@ -433,12 +444,11 @@ export function Contact({ message, onMessageChange }: ContactProps) {
                       required
                       placeholder={t.contact.messagePlaceholder}
                       value={message}
-                      disabled={isSubmitting}
                       aria-invalid={Boolean(visibleErrors.message)}
                       aria-describedby={visibleErrors.message ? 'contact-message-error' : undefined}
                       onBlur={() => setTouched((prev) => ({ ...prev, message: true }))}
                       onChange={(e) => onMessageChange(e.target.value)}
-                      className={`mt-2 block w-full resize-y rounded-xl border bg-[#0E0E10] p-4 text-sm leading-relaxed text-[#F5F5F7] placeholder:text-[#787886] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00] disabled:cursor-not-allowed disabled:opacity-60 ${
+                      className={`mt-2 block w-full resize-y rounded-xl border bg-[#0E0E10] p-4 text-sm leading-relaxed text-[#F5F5F7] placeholder:text-[#787886] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00] ${
                         visibleErrors.message ? 'border-red-500/80' : 'border-white/10 hover:border-white/20'
                       }`}
                     />
@@ -449,54 +459,13 @@ export function Contact({ message, onMessageChange }: ContactProps) {
                     )}
                   </div>
 
-                  {submitState.status === 'error' && (
-                    <div
-                      role="alert"
-                      className="rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-200"
-                    >
-                      <div className="flex items-start gap-2.5">
-                        <AlertCircleIcon className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
-                        <p>{submitState.message}</p>
-                      </div>
-                      <div className="mt-3 flex flex-wrap gap-2">
-                        <button
-                          type="button"
-                          onClick={() => void submitForm()}
-                          className="min-h-9 cursor-pointer rounded-lg bg-red-500/20 px-3 text-xs font-semibold text-red-100 hover:bg-red-500/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
-                        >
-                          {t.contact.retry}
-                        </button>
-                        <a
-                          href={buildMailtoHref(values)}
-                          className="inline-flex min-h-9 items-center rounded-lg border border-white/15 bg-[#0E0E10] px-3 text-xs font-medium text-[#F5F5F7] hover:border-[#FD6F00]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00]"
-                        >
-                          {t.contact.fallbackMailto}
-                        </a>
-                        <a
-                          href={PROFILE.telegramUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex min-h-9 items-center rounded-lg border border-white/15 bg-[#0E0E10] px-3 text-xs font-medium text-[#F5F5F7] hover:border-[#FD6F00]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00]"
-                        >
-                          {t.contact.fallbackTelegram}
-                        </a>
-                      </div>
-                    </div>
-                  )}
-
                   <div className="pt-1">
                     <button
                       type="submit"
-                      disabled={isSubmitting}
-                      className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#FD6F00] px-6 text-base font-semibold text-[#0E0E10] transition-colors duration-150 hover:bg-[#FF8524] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00] focus-visible:ring-offset-2 focus-visible:ring-offset-[#16161A] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                      className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#FD6F00] px-6 text-base font-semibold text-[#0E0E10] transition-colors duration-150 hover:bg-[#FF8524] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD6F00] focus-visible:ring-offset-2 focus-visible:ring-offset-[#16161A] sm:w-auto"
                     >
-                      {isSubmitting && (
-                        <span
-                          aria-hidden="true"
-                          className="h-4 w-4 animate-spin rounded-full border-2 border-[#0E0E10]/30 border-t-[#0E0E10]"
-                        />
-                      )}
-                      <span>{isSubmitting ? t.contact.submitting : t.contact.submit}</span>
+                      <TelegramIcon className="h-4 w-4" />
+                      <span>{t.contact.submit}</span>
                     </button>
                   </div>
                 </form>

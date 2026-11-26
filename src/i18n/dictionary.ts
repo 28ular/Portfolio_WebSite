@@ -96,14 +96,11 @@ export interface Dictionary {
     readonly messagePlaceholder: string;
     readonly cvPrefillMessage: string;
     readonly submit: string;
-    readonly submitting: string;
-    readonly retry: string;
-    readonly fallbackMailto: string;
-    readonly fallbackTelegram: string;
-    readonly successEndpointTitle: string;
-    readonly successEndpointBody: string;
-    readonly successMailtoTitle: string;
-    readonly successMailtoBody: string;
+    readonly openTelegramAgain: string;
+    readonly copyRequestText: string;
+    readonly copiedRequestText: string;
+    readonly successTelegramTitle: string;
+    readonly successTelegramBody: string;
     readonly sendAnother: string;
     readonly errors: {
       readonly nameRequired: string;
@@ -112,8 +109,6 @@ export interface Dictionary {
       readonly emailInvalid: string;
       readonly messageRequired: string;
       readonly messageShort: string;
-      readonly submitFailed: string;
-      readonly networkTimeout: string;
     };
   };
   readonly footer: {
@@ -265,16 +260,13 @@ export const DICTIONARY: Readonly<Record<Locale, Dictionary>> = {
       messageLabel: 'Project details',
       messagePlaceholder: 'Tell me briefly about your project, timeline, or question...',
       cvPrefillMessage: 'Hi Ular! Could you please share your latest CV / resume?',
-      submit: 'Send Message',
-      submitting: 'Sending...',
-      retry: 'Try again',
-      fallbackMailto: 'Open in Email app',
-      fallbackTelegram: 'Message on Telegram',
-      successEndpointTitle: 'Message sent',
-      successEndpointBody: 'Thanks for reaching out! I will reply as soon as possible.',
-      successMailtoTitle: 'Email draft ready',
-      successMailtoBody:
-        'Your mail client was opened with the pre-filled message. If it did not open, copy the email or message me on Telegram.',
+      submit: 'Send via Telegram',
+      openTelegramAgain: 'Open Telegram (@Merts228)',
+      copyRequestText: 'Copy request text',
+      copiedRequestText: 'Request copied!',
+      successTelegramTitle: 'Telegram chat opened (@Merts228)',
+      successTelegramBody:
+        'A direct chat with your pre-filled inquiry was opened in a new tab. If the browser blocked the popup, use the button below or copy the message text.',
       sendAnother: 'Send another message',
       errors: {
         nameRequired: 'Please enter your name.',
@@ -283,8 +275,6 @@ export const DICTIONARY: Readonly<Record<Locale, Dictionary>> = {
         emailInvalid: 'Enter a valid email address.',
         messageRequired: 'Please write a short message.',
         messageShort: 'Message must be at least 10 characters.',
-        submitFailed: 'Could not send the form right now. Retry or use a direct channel below.',
-        networkTimeout: 'Request timed out. Check your connection or use a direct channel below.',
       },
     },
     footer: {
@@ -434,17 +424,14 @@ export const DICTIONARY: Readonly<Record<Locale, Dictionary>> = {
       messageLabel: 'Сообщение',
       messagePlaceholder: 'Коротко опишите задачу, сроки или вопрос...',
       cvPrefillMessage: 'Привет, Улар! Можешь, пожалуйста, прислать актуальное резюме (CV)?',
-      submit: 'Отправить',
-      submitting: 'Отправка...',
-      retry: 'Повторить',
-      fallbackMailto: 'Открыть в почте',
-      fallbackTelegram: 'Написать в Telegram',
-      successEndpointTitle: 'Сообщение отправлено',
-      successEndpointBody: 'Спасибо за обращение! Отвечу в ближайшее время.',
-      successMailtoTitle: 'Черновик письма готов',
-      successMailtoBody:
-        'Открыт ваш почтовый клиент с заполненным письмом. Если он не открылся — скопируйте email или напишите в Telegram.',
-      sendAnother: 'Отправить ещё сообщение',
+      submit: 'Отправить в Telegram',
+      openTelegramAgain: 'Открыть Telegram (@Merts228)',
+      copyRequestText: 'Скопировать текст заявки',
+      copiedRequestText: 'Текст скопирован!',
+      successTelegramTitle: 'Чат в Telegram открыт (@Merts228)',
+      successTelegramBody:
+        'Диалог с предзаполненной заявкой открыт в новой вкладке. Если браузер заблокировал всплывающее окно, перейдите по кнопке ниже или скопируйте текст заявки.',
+      sendAnother: 'Написать ещё',
       errors: {
         nameRequired: 'Укажите ваше имя.',
         nameShort: 'Имя должно содержать минимум 2 символа.',
@@ -452,8 +439,6 @@ export const DICTIONARY: Readonly<Record<Locale, Dictionary>> = {
         emailInvalid: 'Введите корректный email.',
         messageRequired: 'Напишите текст сообщения.',
         messageShort: 'Сообщение должно содержать минимум 10 символов.',
-        submitFailed: 'Не удалось отправить форму сейчас. Повторите попытку или напишите напрямую.',
-        networkTimeout: 'Превышено время ожидания. Проверьте соединение или напишите напрямую.',
       },
     },
     footer: {
